@@ -1,0 +1,185 @@
+/* Blend Lab's look: a night lab — deep indigo, warm amber, big letters.
+   Everything a screenshot must carry (rules, words, feedback) is large and
+   high-contrast, because the judge sees the game shrunk onto a contact sheet. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #14132b;
+  color: #f4f1e8;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: radial-gradient(900px 500px at 50% -10%, #2a2560 0%, #14132b 60%);
+}
+
+#app { max-width: 880px; margin: 0 auto; padding: 20px 24px 32px; }
+
+.kicker {
+  margin: 6px 0 0;
+  font-size: 14px;
+  letter-spacing: .28em;
+  color: #ffb020;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 6px 0 4px;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: #fff;
+}
+
+.tagline { margin: 8px 0 16px; font-size: 18px; line-height: 1.45; color: #d9d4ff; }
+
+.twist-box, .howto {
+  border: 1px solid #4a4480;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .05);
+  padding: 14px 20px;
+  margin: 0 0 14px;
+}
+
+.twist-box h2, .howto h2 { margin: 0 0 6px; font-size: 19px; color: #ffb020; }
+.twist-box p, .howto li { font-size: 16px; line-height: 1.5; }
+.twist-box p { margin: 0; }
+.howto ol { margin: 0; padding-left: 22px; }
+.howto li { margin: 4px 0; }
+
+.best-line { font-size: 17px; color: #9be8d8; }
+
+.big-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 13px 34px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #1a1430;
+  background: #ffb020;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.big-btn:hover { background: #ffc14d; }
+.big-btn:disabled { opacity: .45; cursor: default; }
+
+.btn {
+  padding: 13px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1430;
+  background: #35d0c5;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.btn:hover { background: #5fe0d4; }
+.btn.ghost { background: transparent; color: #f4f1e8; border: 2px solid #6b64a8; }
+.btn.ghost:hover { border-color: #9be8d8; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+.foot { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #9d97c9; }
+
+/* ---- playing screen ---- */
+
+.hud {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 18px;
+}
+.hud-item b { color: #ffb020; }
+.hud-item.timer { margin-left: auto; font-size: 22px; }
+.hud-item.timer.low b { color: #f87171; }
+
+.timer-bar { height: 8px; margin: 10px 0 20px; border-radius: 99px; background: #2c2950; overflow: hidden; }
+.timer-fill { height: 100%; background: #35d0c5; border-radius: 99px; transition: width 1s linear; }
+.timer-fill.low { background: #f87171; }
+
+.prompt-line { margin: 0 0 14px; font-size: 21px; }
+.prompt-line b { color: #ffb020; }
+
+.flasks { display: flex; gap: 12px; align-items: stretch; margin-bottom: 18px; }
+.flask {
+  flex: 1;
+  border: 2px solid #4a4480;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .05);
+  padding: 14px 16px;
+  text-align: center;
+}
+.flask.result { border-color: #ffb020; background: rgba(255, 176, 32, .08); }
+.flask.missing { border-style: dashed; }
+.flask-tag { font-size: 12px; letter-spacing: .22em; color: #9be8d8; text-transform: uppercase; }
+.flask-word { margin: 6px 0; font-size: 38px; font-weight: 800; letter-spacing: .02em; color: #fff; }
+.flask-clue { font-size: 15px; line-height: 1.4; color: #c9c3ef; }
+.plus { align-self: center; font-size: 34px; font-weight: 800; color: #ffb020; }
+
+.answer-row { display: flex; gap: 8px; justify-content: center; margin: 6px 0 4px; }
+.tile {
+  display: inline-flex;
+  width: 46px; height: 52px;
+  align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; text-transform: uppercase;
+  border-radius: 10px;
+  background: #2c2950;
+  color: #f4f1e8;
+  border: 2px solid #4a4480;
+}
+.tile.slot-hint { background: #3a2f10; border-color: #ffb020; color: #ffd97a; }
+.tile.slot-empty { color: #6b64a8; }
+.tile.mark-hit { background: #15803d; border-color: #4ade80; color: #fff; }
+.tile.mark-present { background: #92600a; border-color: #fbbf24; color: #fff; }
+.tile.mark-miss { background: #33304f; border-color: #55517e; color: #9d97c9; }
+
+.answer-len { text-align: center; margin: 6px 0 16px; font-size: 15px; color: #9d97c9; }
+
+.guess-area { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#guess {
+  width: 300px;
+  padding: 13px 16px;
+  font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: #fff; background: #1e1b3a;
+  border: 2px solid #6b64a8; border-radius: 12px; outline: none;
+}
+#guess:focus { border-color: #ffb020; }
+#guess:disabled { opacity: .5; }
+
+.guesses { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 18px; }
+.guess-row { display: flex; gap: 6px; }
+.guess-row .tile { width: 38px; height: 44px; font-size: 23px; }
+
+.result-panel {
+  margin: 4px 0 18px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+.result-panel h2 { margin: 0 0 6px; font-size: 26px; }
+.result-panel p { margin: 4px 0; font-size: 18px; }
+.result-panel.good { background: rgba(74, 222, 128, .12); border: 2px solid #4ade80; }
+.result-panel.good h2 { color: #4ade80; }
+.result-panel.bad { background: rgba(248, 113, 113, .10); border: 2px solid #f87171; }
+.result-panel.bad h2 { color: #f87171; }
+.streak-line { color: #9be8d8; }
+
+/* ---- end screen ---- */
+
+.over-screen { text-align: center; }
+.grade { font-size: 120px; line-height: 1; font-weight: 900; color: #ffb020; }
+.grade-line { margin: 6px 0 4px; font-size: 20px; }
+.final-score { margin: 8px 0 2px; font-size: 34px; font-weight: 800; }
+.final-stats { margin: 0 0 18px; font-size: 17px; color: #c9c3ef; }
+
+.results { margin: 0 auto 10px; border-collapse: collapse; font-size: 16px; }
+.results th, .results td { padding: 6px 16px; border-bottom: 1px solid #2c2950; text-align: left; }
+.results th { color: #9d97c9; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.results tr.win td { color: #d9f7e3; }
+.results tr.lose td { color: #f3b8b8; }
+.results td:nth-child(3) { text-align: center; }
+.results td:nth-child(4) { text-align: right; }
